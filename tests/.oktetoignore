@@ -6,3 +6,4 @@ docker-compose.yml
 Dockerfile
 manage.py
 requirements.txt
+.pytest_cache

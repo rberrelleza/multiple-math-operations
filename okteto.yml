@@ -18,15 +18,11 @@ dev:
         - .:/usr/src/app
 
 test:
-  prime:
-    image: alpine/curl
+  all:
+    context: tests
+    caches:
+    - .pytest_cache
+    image: $OKTETO_BUILD_WEB_IMAGE
     commands:
-    - curl -XPOST "https://web-$OKTETO_NAMESPACE.$OKTETO_DOMAIN" -d "N=10"
-  summatory:
-    image: alpine/curl
-    commands:
-    - curl -XPOST "https://web-$OKTETO_NAMESPACE.$OKTETO_DOMAIN" -d "N=10"
-  fibonacci:
-    image: alpine/curl
-    commands:
-    - curl -XPOST "https://web-$OKTETO_NAMESPACE.$OKTETO_DOMAIN" -d "N=10"
+    - pytest -v
+  

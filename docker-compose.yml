@@ -4,7 +4,7 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: django_dev
-    command: python manage.py runserver 0.0.0.0:8000
+    command: tools/start-web.sh
     volumes:
       - ${PWD}:/usr/src/app
     environment:
