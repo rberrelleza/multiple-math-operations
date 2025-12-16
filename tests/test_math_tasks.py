@@ -61,5 +61,5 @@ def test_math_task_flow(path, n):
     result = wait_for_result(task_id)
 
     # Adjust these expectations if your API differs
-    assert result["status"] == "SUCCESS"
+    assert result["status"] == "completed"
     assert "result" in result
