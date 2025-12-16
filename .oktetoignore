@@ -1,0 +1,8 @@
+[test]
+myapp
+operations_app
+tools
+docker-compose.yml
+Dockerfile
+manage.py
+requirements.txt

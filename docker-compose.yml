@@ -1,0 +1,57 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: django_dev
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - ${PWD}:/usr/src/app
+    environment:
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_URL=redis://redis:6379/1
+    ports:
+      - "8000:8000"
+    depends_on:
+      - redis
+
+  fibonacci-worker:
+    command: tools/start-celery.sh -Q fibonacci --concurrency=1
+    build:
+      context: .
+    volumes:
+    - ${PWD}:/usr/src/app
+    environment:
+    - CELERY_BROKER_URL=redis://redis:6379/0
+    - CELERY_RESULT_URL=redis://redis:6379/1
+    depends_on:
+    - redis
+
+  prime-worker:
+    command: tools/start-celery.sh -Q prime --concurrency=1
+    build:
+      context: .
+    volumes:
+    - ${PWD}:/usr/src/app
+    environment:
+    - CELERY_BROKER_URL=redis://redis:6379/0
+    - CELERY_RESULT_URL=redis://redis:6379/1
+    depends_on:
+    - redis
+
+  summatory-worker:
+    command: tools/start-celery.sh -Q summatory --concurrency=1
+    build:
+      context: .
+    volumes:
+    - ${PWD}:/usr/src/app
+    environment:
+    - CELERY_BROKER_URL=redis://redis:6379/0
+    - CELERY_RESULT_URL=redis://redis:6379/1
+    depends_on:
+    - redis
+  redis:
+    image: redis:latest
+    container_name: redis
+    ports:
+      - "6379:6379"

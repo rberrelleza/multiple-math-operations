@@ -1,0 +1,32 @@
+deploy:
+  compose: docker-compose.yml
+
+dev:
+  web:
+    command: bash
+    sync: 
+    - .:/usr/src/app
+    services:
+      - name: fibonacci-worker
+        sync:
+        - .:/usr/src/app
+      - name: summatory-worker
+        sync:
+        - .:/usr/src/app
+      - name: prime-worker
+        sync:
+        - .:/usr/src/app
+
+test:
+  prime:
+    image: alpine/curl
+    commands:
+    - curl -XPOST "https://web-$OKTETO_NAMESPACE.$OKTETO_DOMAIN" -d "N=10"
+  summatory:
+    image: alpine/curl
+    commands:
+    - curl -XPOST "https://web-$OKTETO_NAMESPACE.$OKTETO_DOMAIN" -d "N=10"
+  fibonacci:
+    image: alpine/curl
+    commands:
+    - curl -XPOST "https://web-$OKTETO_NAMESPACE.$OKTETO_DOMAIN" -d "N=10"
